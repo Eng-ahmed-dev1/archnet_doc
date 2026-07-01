@@ -8,7 +8,7 @@ const homeView = `
         Start building free
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </a>
-      <a href="#" id="btn-how-it-works" class="btn btn-secondary">See how it works</a>
+      <a href="#" id="btn-how-it-works" class="btn btn-secondary">View Documentation</a>
     </div>
     <div class="code-window">
       <div class="code-header">
@@ -122,68 +122,96 @@ App/
 const howItWorksView = `
   <div class="docs-container" style="padding: 0; padding-top: 40px;">
     <div class="docs-content">
-      <h1>How Archneter Works</h1>
+      <h1>Archneter Documentation</h1>
       <p>Archneter is an enterprise-grade, extensible command-line interface (CLI) engineered to accelerate .NET application development. Built upon Microsoft's best practices and <code>Microsoft.Extensions.DependencyInjection</code>, Archneter eliminates manual boilerplate setup by automating the scaffolding of highly cohesive, scalable software architectures.</p>
       
-      <h2>Project Structure</h2>
-      <p>The Archneter CLI itself is structured into three primary projects to maintain clean separation of concerns:</p>
-      <div class="code-block">
-        Archneter/<br/>
-        ├── Archneter.Core/          # Domain abstractions, models, and shared enums<br/>
-        ├── Archneter.Generators/    # Architecture-specific code generation logic<br/>
-        └── Archneter.Cli/           # Command-Line Interface and argument dispatching
+      <div style="margin: 32px 0;">
+        <a href="https://www.nuget.org/packages/Archneter" target="_blank" rel="noreferrer" class="btn btn-primary" style="margin-right: 16px;">Install via NuGet</a>
+        <div class="code-block" style="display: inline-block; margin: 0; padding: 12px 24px; vertical-align: middle;">dotnet tool install -g Archneter</div>
       </div>
 
-      <h2>Deep Dive: Scaffolding Capabilities</h2>
-      <p>Archneter generates highly opinionated folder structures within each architecture to ensure best practices from day one.</p>
+      <h2>Command Catalog</h2>
+      <p>Archneter is designed to be as simple or as advanced as you need. Below is the complete catalog of commands.</p>
 
+      <h3>1️⃣ The <code>new</code> Command (Project Scaffolding)</h3>
+      <p>Generates a brand-new, production-ready solution from scratch, pre-configured with industry-standard NuGet packages.</p>
+      <div class="code-block">archneter new &lt;ProjectName&gt; --arch &lt;type&gt; [options]</div>
+      <ul>
+        <li><strong>Supported Architectures:</strong> <code>clean</code>, <code>microservices</code>, <code>modularmonolith</code>, <code>verticalslice</code>, <code>n-tier</code></li>
+        <li><strong>Examples:</strong>
+          <ul>
+            <li><code>archneter new CleanApp --arch clean</code> (Simple: Standard Clean Architecture)</li>
+            <li><code>archneter new SliceApp --arch verticalslice --features Orders,Cart,Payments --tests true</code> (Intermediate: Vertical Slice)</li>
+            <li><code>archneter new DistributedApp --arch microservices --services Order,Product,Identity --tests true</code> (Advanced: Microservices)</li>
+            <li><code>archneter new MonolithApp --arch modularmonolith --modules Sales,Catalog --dry-run</code> (Expert: Dry-Run)</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>2️⃣ The <code>refactor</code> Command (Intelligent Modernization)</h3>
+      <p>Intelligently analyzes an existing legacy codebase (like a monolithic API or an old MVC project) and transforms it into a well-defined target architecture.</p>
+      <div class="code-block">archneter refactor --to &lt;architecture&gt; [--dir &lt;path&gt;] [options]</div>
+      <ul>
+        <li><strong>Supported Targets:</strong> <code>clean</code>, <code>microservices</code>, <code>modularmonolith</code>, <code>verticalslice</code>, <code>n-tier</code>, <code>api</code></li>
+        <li><strong>Examples:</strong>
+          <ul>
+            <li><code>archneter refactor --to clean</code> (Unstructured to Clean Architecture)</li>
+            <li><code>archneter refactor --to api --remove-static-files</code> (MVC to Pure Web API)</li>
+            <li><code>archneter refactor --to clean --remove-static-files --force</code> (The MVC "Magic Pipeline")</li>
+            <li><code>archneter refactor --to clean --deep-refactor</code> (Deep Dependency Extraction)</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>3️⃣ The <code>ui</code> Command (Web Dashboard) 🌐</h3>
+      <p>Launch an interactive, visually stunning Web Dashboard to configure and generate your architecture from the browser!</p>
+      <div class="code-block">archneter ui</div>
+      <ul>
+        <li><strong>Zero-Touch Configuration:</strong> Select architectures, define modules, and toggle tests via a beautiful UI.</li>
+        <li><strong>Live Console Tracking:</strong> Watch the execution logs live.</li>
+        <li><strong>Direct Explorer Integration:</strong> Instantly open the generated project folder.</li>
+      </ul>
+
+      <h3>4️⃣ The <code>help</code> Command</h3>
+      <p>Displays the complete list of available CLI commands, options, and arguments.</p>
+      <div class="code-block">archneter help</div>
+      
+      <h3>5️⃣ The <code>--version</code> Flag</h3>
+      <p>Checks the currently installed version of Archneter.</p>
+      <div class="code-block">archneter --version</div>
+
+      <hr style="border: 1px solid var(--border-color); margin: 48px 0;" />
+
+      <h2>Architecture Deep Dive</h2>
+      
       <h3>Clean Architecture</h3>
       <ul>
-        <li><strong>.Domain:</strong> Contains <code>Entities</code>, <code>Enums</code>, <code>Exceptions</code>, and <code>ValueObjects</code>. This is the core, containing zero external dependencies.</li>
-        <li><strong>.Application:</strong> Contains <code>Commands</code>, <code>Queries</code>, <code>DTOs</code>, <code>Interfaces</code>, and <code>Validators</code>. MediatR is typically configured here.</li>
-        <li><strong>.Infrastructure:</strong> Contains <code>Data/DbContexts</code>, <code>Repositories</code>, <code>Migrations</code>, and <code>Services</code> (e.g., Email, Stripe integration).</li>
-        <li><strong>.Api:</strong> Contains <code>Controllers</code>, <code>Middlewares</code>, <code>Extensions</code>, and \`Program.cs\` for dependency injection registration.</li>
+        <li><strong>.Domain:</strong> Contains <code>Entities</code>, <code>Enums</code>, <code>Exceptions</code>, and <code>ValueObjects</code>. Zero external dependencies.</li>
+        <li><strong>.Application:</strong> Contains <code>Commands</code>, <code>Queries</code>, <code>DTOs</code>, <code>Interfaces</code>, and <code>Validators</code>.</li>
+        <li><strong>.Infrastructure:</strong> Contains <code>Data/DbContexts</code>, <code>Repositories</code>, <code>Migrations</code>, and <code>Services</code>.</li>
+        <li><strong>.Api:</strong> Contains <code>Controllers</code>, <code>Middlewares</code>, and <code>Extensions</code>.</li>
       </ul>
 
       <h3>Vertical Slice Architecture</h3>
       <ul>
-        <li><strong>Features:</strong> The core concept. Grouped by domain boundaries (e.g., <code>Orders/</code>, <code>Users/</code>).</li>
-        <li><strong>Inside a Feature:</strong> You will find <code>Commands</code>, <code>Queries</code>, <code>Endpoints</code>, and <code>DTOs</code> located right next to each other to maximize cohesion.</li>
+        <li><strong>Features:</strong> Grouped by domain boundaries (e.g., <code>Orders/</code>, <code>Users/</code>).</li>
+        <li><strong>Inside a Feature:</strong> <code>Commands</code>, <code>Queries</code>, <code>Endpoints</code>, and <code>DTOs</code> are collocated to maximize cohesion.</li>
       </ul>
 
       <h3>Modular Monolith</h3>
       <ul>
-        <li><strong>.Host:</strong> The main Web API project that loads and registers all modules.</li>
-        <li><strong>.Shared:</strong> Contains interfaces and cross-cutting concerns (e.g., logging, authorization) shared across modules.</li>
-        <li><strong>Modules:</strong> Each module (e.g., <code>Sales</code>, <code>Catalog</code>) contains its own internal <code>Core/</code> and <code>Infrastructure/</code> folders, acting as mini-applications.</li>
+        <li><strong>.Host:</strong> The main Web API project that loads all modules.</li>
+        <li><strong>.Shared:</strong> Cross-cutting concerns shared across modules.</li>
+        <li><strong>Modules:</strong> Each module (e.g., <code>Sales</code>) contains internal <code>Core/</code> and <code>Infrastructure/</code> folders.</li>
       </ul>
 
       <h3>Microservices</h3>
       <ul>
-        <li><strong>ApiGateway:</strong> Configured for routing requests (e.g., using YARP or Ocelot).</li>
-        <li><strong>Shared.Contracts:</strong> Message classes, DTOs, and event definitions shared between services for RabbitMQ or Azure Service Bus.</li>
-        <li><strong>Services:</strong> Each individual microservice gets its own dedicated folder containing its own internal Clean Architecture or Vertical Slice setup.</li>
+        <li><strong>ApiGateway:</strong> Configured for routing requests.</li>
+        <li><strong>Shared.Contracts:</strong> Message classes and DTOs shared between services.</li>
+        <li><strong>Services:</strong> Each service gets its own folder containing an internal architecture.</li>
       </ul>
 
-      <h2>Essential Features</h2>
-
-      <h3>Test Project Scaffolding <code>--tests true</code></h3>
-      <p>Writing tests shouldn't be an afterthought. By appending the <code>--tests true</code> flag to your command, Archneter will automatically scaffold accompanying <strong>xUnit</strong> or <strong>NUnit</strong> test projects for your architecture. It creates dedicated <code>.UnitTests</code> and <code>.IntegrationTests</code> projects and automatically wires up the correct internal project references.</p>
-
-      <h3>Dry-Run Mode <code>--dry-run</code></h3>
-      <p>Not sure what the CLI is going to generate? Use the <code>--dry-run</code> flag. The <code>DryRunCliService</code> simulates the entire execution process. Instead of modifying your disk, it prints a complete, detailed execution plan to your terminal.</p>
-
-      <h2>Interactive Wizard</h2>
-      <p>If you forget to provide the required flags (like <code>--services</code> for Microservices or <code>--features</code> for Vertical Slice), Archneter doesn't just fail. It triggers a smart interactive wizard that asks you for the count and names dynamically right in the terminal!</p>
-
-      <h2>Global Installation</h2>
-      <p>Archneter is distributed as a .NET Global Tool. Once installed, it's available anywhere on your machine.</p>
-      <div class="code-block">dotnet tool install -g Archneter</div>
-      
-      <div style="margin-top: 48px; display: flex; gap: 16px; margin-bottom: 80px;">
-         <a href="https://www.nuget.org/packages/Archneter" target="_blank" rel="noreferrer" class="btn btn-primary">Install via NuGet</a>
-        <a href="https://github.com/Eng-ahmed-dev1/Archneter-Library" target="_blank" rel="noreferrer" class="btn btn-secondary">View Source Code</a>
-      </div>
     </div>
   </div>
 `;
