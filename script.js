@@ -167,16 +167,29 @@ const howItWorksView = `
       <p>Launch an interactive, visually stunning Web Dashboard to configure and generate your architecture from the browser!</p>
       <div class="code-block">archneter ui</div>
       <ul>
-        <li><strong>Zero-Touch Configuration:</strong> Select architectures, define modules, and toggle tests via a beautiful UI.</li>
-        <li><strong>Live Console Tracking:</strong> Watch the execution logs live.</li>
-        <li><strong>Direct Explorer Integration:</strong> Instantly open the generated project folder.</li>
+        <li><strong>Zero-Touch Configuration:</strong> Select architectures, define microservices/modules, and toggle tests via a beautiful UI.</li>
+        <li><strong>Live Console Tracking:</strong> Watch the execution logs live as Archneter builds your project in real-time.</li>
+        <li><strong>Speed & Stability:</strong> Lightning-fast generation with automated <code>--no-restore</code> batching.</li>
+        <li><strong>Direct Explorer Integration:</strong> Instantly open the generated project folder in your OS file explorer with a single click.</li>
       </ul>
 
-      <h3>4️⃣ The <code>help</code> Command</h3>
-      <p>Displays the complete list of available CLI commands, options, and arguments.</p>
+      <h3>4️⃣ The <code>inspect</code> Command (Dependency Inspector) 🔍</h3>
+      <p>Analyze and visualize your project's architecture, dependencies, and potential structural issues.</p>
+      <div class="code-block">archneter inspect dependencies [ClassName] [options]</div>
+      <ul>
+        <li><strong><code>--details</code>:</strong> Full dependency information (Injected interfaces, external services).</li>
+        <li><strong><code>--used-by</code>:</strong> Discover which classes depend on a specific service.</li>
+        <li><strong><code>--circular</code>:</strong> Detect dangerous circular dependencies (A → B → C → A).</li>
+        <li><strong><code>--unused</code>:</strong> Find registered DI services that are never injected or used.</li>
+        <li><strong><code>--graph</code>:</strong> Generate a visual dependency graph (HTML/SVG) using Mermaid.js.</li>
+        <li><strong><code>--stats</code>:</strong> Display architecture statistics (Number of controllers, average dependencies, etc).</li>
+      </ul>
+
+      <h3>5️⃣ The <code>help</code> Command (Documentation)</h3>
+      <p>Displays the complete list of available CLI commands, options, arguments, and examples directly in your terminal.</p>
       <div class="code-block">archneter help</div>
       
-      <h3>5️⃣ The <code>--version</code> Flag</h3>
+      <h3>6️⃣ The <code>--version</code> Flag</h3>
       <p>Checks the currently installed version of Archneter.</p>
       <div class="code-block">archneter --version</div>
 
@@ -210,6 +223,39 @@ const howItWorksView = `
         <li><strong>ApiGateway:</strong> Configured for routing requests.</li>
         <li><strong>Shared.Contracts:</strong> Message classes and DTOs shared between services.</li>
         <li><strong>Services:</strong> Each service gets its own folder containing an internal architecture.</li>
+      </ul>
+
+      <hr style="border: 1px solid var(--border-color); margin: 48px 0;" />
+
+      <h2>🌟 Release Notes</h2>
+
+      <h3>What's New in v1.5.0 (Latest)</h3>
+      <ul>
+        <li><strong>Dependency Inspector (<code>archneter inspect</code>)</strong>: Added advanced static analysis capabilities powered by Roslyn! You can now analyze dependency trees, detect circular dependencies, find unused services, and generate visual HTML graphs of your C# codebase!</li>
+      </ul>
+
+      <h3>What's New in v1.4.0</h3>
+      <ul>
+        <li><strong>Web UI Dashboard (<code>archneter ui</code>)</strong>: Added a visually stunning, interactive web interface to scaffold architectures directly from the browser. Includes live console tracking, one-click folder opening, and zero-touch configuration.</li>
+        <li><strong>Lightning Fast Restores</strong>: Implemented <code>--no-restore</code> batching for NuGet packages, drastically reducing scaffolding time for complex architectures by up to 10x!</li>
+        <li><strong>Non-Interactive Execution</strong>: Added the <code>--force</code> flag to skip interactive prompts (Database, Services) and intelligently fallback to defaults, which powers the new UI pipeline.</li>
+      </ul>
+
+      <h3>What's New in v1.3.1</h3>
+      <ul>
+        <li><strong>Main Packages Auto-Injection:</strong> The <code>refactor</code> command now automatically installs essential enterprise NuGet packages (<code>MediatR</code>, <code>FluentValidation</code>, <code>EF Core</code>) into the newly generated architecture layers (Application/Infrastructure) during the refactoring process, matching the robust behavior of the <code>new</code> command!</li>
+      </ul>
+
+      <h3>What's New in v1.3.0</h3>
+      <ul>
+        <li><strong>Intelligent MVC Refactoring & Pipelining:</strong> When refactoring a legacy MVC project to any architecture, Archneter intelligently detects the MVC components, executes a complete cleanup in the background, then seamlessly pipelines the clean API into your requested target architecture!</li>
+        <li><strong>Refactoring Report:</strong> After an MVC conversion, Archneter prints a beautiful summary report detailing updated controllers and explicitly warns you about any endpoints that still return <code>View()</code>.</li>
+      </ul>
+
+      <h3>What's New in v1.2.1</h3>
+      <ul>
+        <li><strong>Intelligent Module/Service Inference:</strong> Enhanced heuristics in Microservices and Modular Monolith refactoring to prevent the generation of excessive projects.</li>
+        <li><strong>Resilient File Operations:</strong> Robust retry mechanism to handle transient .NET background locks (MSBuild/OmniSharp) preventing IOException crashes.</li>
       </ul>
 
     </div>
